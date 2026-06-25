@@ -1,0 +1,85 @@
+start
+CREATE TABLE "public"."_prisma_migrations" (
+id character varying NOT NULL, checksum character varying NOT NULL, finished_at timestamp with time zone , migration_name character varying NOT NULL, logs text , rolled_back_at timestamp with time zone , started_at timestamp with time zone NOT NULL, applied_steps_count integer NOT NULL) 
+SELECT * FROM "public"."_prisma_migrations" LIMIT 3;
+ id checksum finished_at migration_name logs rolled_back_at started_at applied_steps_count
+ 7e971795-8ae1-4349-b514-910251e90c67 33d5fddcc7f9686dbd2abfdaae8f74d7a3a6ed692ff7416a9cc465131eecac47 Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 20250908074302_init null null Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 1
+ 6a931e75-3b5c-4ed8-80ba-8df878a4d45a ccd93ef4380ef09dae59e659379b193dd4f5786688db9d2504c681f727405ffa Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 20250920052809_some_name_changes null null Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 1
+ d5597450-73d1-4b0d-be92-c16fb68273ee 17330d9b6baa9362c4d452dbc336a72cf7fef22d4804779b28408bea0e1fc935 Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 20250909105246_move_role_to_users null null Mon Sep 29 2025 13:25:01 GMT+0530 (India Standard Time) 1
+CREATE TABLE "public"."drinks" (
+id uuid NOT NULL, machineId character varying NOT NULL, name text NOT NULL, price numeric NOT NULL, remainingCups integer NOT NULL, updated_at timestamp without time zone ) 
+SELECT * FROM "public"."drinks" LIMIT 3;
+ id machineId name price remainingCups updated_at
+ a4cc3d48-f80c-491f-8a34-584c4b1bf493 PT-001 coffee 5.00 50 Wed Feb 11 2026 05:35:02 GMT+0530 (India Standard Time)
+ ed02a8aa-ff11-4693-b262-39154a97419c PT-001 tea 5.00 50 Wed Feb 11 2026 05:35:02 GMT+0530 (India Standard Time)
+ 2ccefe1d-c3c6-4feb-af3c-478fcee4a80f PT-26-1002 tea 5.00 55 Fri Feb 27 2026 10:50:52 GMT+0530 (India Standard Time)
+CREATE TABLE "public"."machine_assignments" (
+id uuid NOT NULL, orgId character varying NOT NULL, machineId character varying NOT NULL, userId uuid NOT NULL, assigned_by uuid NOT NULL, updated_at timestamp without time zone ) 
+SELECT * FROM "public"."machine_assignments" LIMIT 3;
+ id orgId machineId userId assigned_by updated_at
+ 4fb1f71b-0eeb-4b01-a76d-804ea548d5da a54d8947-bf8d-482c-89dc-fac465343da5 PT-001 f3ab4725-b48c-493c-a7ba-bfddd2458ae9 f3ab4725-b48c-493c-a7ba-bfddd2458ae9 null
+ 9bfe52cf-b9d8-40d9-a451-fd7c2d4efd5d b2cfc821-d667-4bce-9dcc-9f626838a4a7 PT-26-1002 f1fe3c0c-7ba8-48c8-bae0-3dd7999f3c41 f1fe3c0c-7ba8-48c8-bae0-3dd7999f3c41 Sat Feb 07 2026 09:53:07 GMT+0530 (India Standard Time)
+CREATE TABLE "public"."machines" (
+id character varying NOT NULL, orgId character varying NOT NULL, location jsonb , status text NOT NULL, test_status text NOT NULL, created_at timestamp without time zone , created_by uuid NOT NULL, secret text , version text , updated_at timestamp without time zone ) 
+SELECT * FROM "public"."machines" LIMIT 3;
+ id orgId location status test_status created_at created_by secret version updated_at
+ PT-26-1001 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 [object Object] offline success Sat Jan 10 2026 11:32:35 GMT+0530 (India Standard Time) 515a1d42-e80e-47dc-8743-1de1dda7b150 null 1.0.0 Sat Feb 28 2026 12:37:22 GMT+0530 (India Standard Time)
+ PT-26-1002 b2cfc821-d667-4bce-9dcc-9f626838a4a7 [object Object] offline success Sat Feb 07 2026 09:53:07 GMT+0530 (India Standard Time) f1fe3c0c-7ba8-48c8-bae0-3dd7999f3c41 null 1.0.0 Fri Feb 27 2026 12:00:46 GMT+0530 (India Standard Time)
+ PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 [object Object] offline success Sat Jan 10 2026 05:09:41 GMT+0530 (India Standard Time) f3ab4725-b48c-493c-a7ba-bfddd2458ae9 null 1.0.0 Sun Mar 08 2026 08:42:22 GMT+0530 (India Standard Time)
+CREATE TABLE "public"."notification_subscriptions" (
+id uuid NOT NULL, userId uuid NOT NULL, endpoint text NOT NULL, keys jsonb NOT NULL, userAgent text , created_at timestamp without time zone NOT NULL, updated_at timestamp without time zone NOT NULL, enabled boolean ) 
+SELECT * FROM "public"."notification_subscriptions" LIMIT 3;
+ id userId endpoint keys userAgent created_at updated_at enabled
+ 695ecf15-e5ee-48d9-ba4f-25311b7d6ad1 e57ccd2d-17f6-4033-82da-969767b22988 https://fcm.googleapis.com/fcm/send/dvQs2Y53pgE:APA91bEFpCp3JIuCZTqI1huTwIjMH9CtVm0Jvn2jzN5eId4rQ7HD29MNiLJ96DADHdfvG7WCwgIK6X3Otwidxe6GHD7gfatkSD-IKBUiszCFJswfT9mSKZXsjJoBOXSoY_5XlXmDk0El [object Object] Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 Tue Feb 03 2026 19:12:16 GMT+0530 (India Standard Time) Tue Feb 03 2026 19:12:16 GMT+0530 (India Standard Time) true
+ 5f4b92d1-aee0-47a8-9fef-68cbe50d5bf9 515a1d42-e80e-47dc-8743-1de1dda7b150 https://fcm.googleapis.com/fcm/send/fXXJdTeUuRE:APA91bH-3KIAQIpGvLGMzxFL5NfsijAJmzPVEZhwmmy5KuLb0JJlNfbyq92VcR6CQ_9MlS7BQmFxwr5e6xlQcZLHwi2HAQrMAQzkXaFAV3mMX_aibVT6KWXdSlmwsrM2b7jRqGcQ36cg [object Object] Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36 Wed Feb 04 2026 10:54:15 GMT+0530 (India Standard Time) Wed Feb 04 2026 10:54:15 GMT+0530 (India Standard Time) null
+ 28f3b240-7691-47f4-b1ef-684e2cd70234 f3ab4725-b48c-493c-a7ba-bfddd2458ae9 https://fcm.googleapis.com/fcm/send/f_hcMcgeW3k:APA91bEkMWCtIiLHm_fPzqrotH7kmd6QGs_G9sSaa32bVHvH4IdFaJTXRcQRm1F6Cyt6pAJdDL0m7BiuEFXGzScW4Zfv2sSSZSWx6rYPqnBxvvyqW1L_6XFYs0bdiTAT6qPbXM7rgynI [object Object] Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Wed Feb 04 2026 19:27:35 GMT+0530 (India Standard Time) Wed Feb 04 2026 19:27:35 GMT+0530 (India Standard Time) true
+CREATE TABLE "public"."orders" (
+id uuid NOT NULL, machineId character varying NOT NULL, orgId character varying NOT NULL, order jsonb NOT NULL, amount numeric NOT NULL, status text NOT NULL, created_at timestamp without time zone , updated_at timestamp without time zone ) 
+SELECT * FROM "public"."orders" LIMIT 3;
+ id machineId orgId order amount status created_at updated_at
+ cabf7565-f438-4959-9c09-1ed3e2f023fc PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 [object Object] 10.00 success Sat Jan 10 2026 06:17:00 GMT+0530 (India Standard Time) null
+ 5ed77894-928d-40cd-af14-a37b6591cc6e PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 [object Object] 30.00 cancelled Sat Jan 10 2026 08:07:18 GMT+0530 (India Standard Time) null
+ 74e0d1d6-53f8-49c3-bb32-c9d0ad13ca14 PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 [object Object] 65.00 cancelled Sat Jan 10 2026 08:07:58 GMT+0530 (India Standard Time) null
+CREATE TABLE "public"."organization" (
+id character varying NOT NULL, name text NOT NULL, email text NOT NULL, phone text NOT NULL, gstin text , bank_info jsonb , created_at timestamp without time zone , address jsonb , contact jsonb , customer_id text , updated_at timestamp without time zone ) 
+SELECT * FROM "public"."organization" LIMIT 3;
+ id name email phone gstin bank_info created_at address contact customer_id updated_at
+ 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 Vibe Land musthafam1984@gmail.com 9895300908 null [object Object] Sat Jan 10 2026 10:56:47 GMT+0530 (India Standard Time) [object Object] [object Object] cust_S29OoszxovWTle null
+ a54d8947-bf8d-482c-89dc-fac465343da5 Tektolabs basheerkalliyath2006@gmail.com 8086381098 22ASDFG1234F1Z5 [object Object] Thu Dec 18 2025 07:17:18 GMT+0530 (India Standard Time) [object Object] [object Object] cust_RMbp9klt4d5mVi null
+ b2cfc821-d667-4bce-9dcc-9f626838a4a7 Mabtech Showroom info@mabtech.in 9526290555 null [object Object] Sat Feb 07 2026 09:50:09 GMT+0530 (India Standard Time) [object Object] [object Object] cust_SDDDnTSTercpuv Sat Feb 07 2026 09:50:09 GMT+0530 (India Standard Time)
+CREATE TABLE "public"."revenue" (
+id character varying NOT NULL, orgId character varying NOT NULL, machineId character varying NOT NULL, platform_fee numeric NOT NULL, gross_amount numeric NOT NULL, net_amount numeric NOT NULL, order_count integer , updated_at timestamp without time zone ) 
+SELECT * FROM "public"."revenue" LIMIT 3;
+ id orgId machineId platform_fee gross_amount net_amount order_count updated_at
+ bc204511-a743-4b69-8358-c654bc593bc7 b2cfc821-d667-4bce-9dcc-9f626838a4a7 PT-26-1002 10.58 960.00 949.42 192 Fri Feb 27 2026 10:50:37 GMT+0530 (India Standard Time)
+ c3fbdcc2-0c26-4879-af55-f9d88f45428f 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 PT-26-1001 30.06 3040.00 3009.94 260 Sat Feb 28 2026 09:09:48 GMT+0530 (India Standard Time)
+ 808b120a-7516-4e01-9177-361e53dac3a9 a54d8947-bf8d-482c-89dc-fac465343da5 PT-001 0.79 55.00 54.21 9 Sun Feb 08 2026 10:59:54 GMT+0530 (India Standard Time)
+CREATE TABLE "public"."roles" (
+id uuid NOT NULL, name text NOT NULL, permissions ARRAY , orgId character varying NOT NULL, updated_at timestamp without time zone ) 
+SELECT * FROM "public"."roles" LIMIT 3;
+ id name permissions orgId updated_at
+ e7d4c26b-a15e-4376-b960-3ecafb735e22 admin org:* a54d8947-bf8d-482c-89dc-fac465343da5 null
+ 027ab80d-eb02-4ded-ad56-686f37719bf6 manager org:create_user,org:update_user,org:delete_user,org:create_machine,org:update_machine,org:setup_machine,org:view_reports,org:view_machines,org:view_users a54d8947-bf8d-482c-89dc-fac465343da5 null
+ 7bf0d95c-9bcd-446b-8d43-9605d8ee1d40 admin org:* 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 null
+CREATE TABLE "public"."settlements" (
+id character varying NOT NULL, orgId character varying NOT NULL, machineId character varying NOT NULL, created_at timestamp without time zone , settlement_status text , platform_fee numeric NOT NULL, order_count integer , settled_at timestamp without time zone , updated_at timestamp without time zone , settlement_amount numeric NOT NULL, razorpay_fee numeric ) 
+SELECT * FROM "public"."settlements" LIMIT 3;
+ id orgId machineId created_at settlement_status platform_fee order_count settled_at updated_at settlement_amount razorpay_fee
+ ef2ca8f1-1661-46f2-8849-da76a3f34347 b2cfc821-d667-4bce-9dcc-9f626838a4a7 PT-26-1002 Sat Feb 07 2026 09:53:07 GMT+0530 (India Standard Time) settled 6.55 119 Sun Feb 15 2026 12:18:02 GMT+0530 (India Standard Time) Sun Feb 15 2026 12:18:02 GMT+0530 (India Standard Time) 588.45 6.55
+ 9f02c1c7-3562-471d-a5f8-d2168ffd07b7 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 PT-26-1001 Mon Feb 09 2026 14:50:25 GMT+0530 (India Standard Time) settled 5.89 48 Sun Feb 15 2026 12:18:12 GMT+0530 (India Standard Time) Sun Feb 15 2026 12:18:12 GMT+0530 (India Standard Time) 474.11 5.89
+ c2ea74bb-70fe-491f-8f9c-d25af4614b77 a54d8947-bf8d-482c-89dc-fac465343da5 PT-001 Tue Jan 20 2026 17:31:52 GMT+0530 (India Standard Time) settled 0.49 null Sun Feb 15 2026 12:18:52 GMT+0530 (India Standard Time) Sun Feb 15 2026 12:18:52 GMT+0530 (India Standard Time) 44.51 0.49
+CREATE TABLE "public"."transactions" (
+id character varying NOT NULL, machineId character varying NOT NULL, orgId character varying NOT NULL, orderId uuid NOT NULL, amount numeric NOT NULL, status text NOT NULL, created_at timestamp without time zone , updated_at timestamp without time zone , razorpay_fee numeric ) 
+SELECT * FROM "public"."transactions" LIMIT 3;
+ id machineId orgId orderId amount status created_at updated_at razorpay_fee
+ qr_S24dHglDFLHBo9 PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 cabf7565-f438-4959-9c09-1ed3e2f023fc 10.00 success Sat Jan 10 2026 06:17:02 GMT+0530 (India Standard Time) null null
+ qr_S26Vo15KdHlhjD PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 5ed77894-928d-40cd-af14-a37b6591cc6e 30.00 cancelled Sat Jan 10 2026 08:07:20 GMT+0530 (India Standard Time) null null
+ qr_S26WV80TpNtiNL PT-001 a54d8947-bf8d-482c-89dc-fac465343da5 74e0d1d6-53f8-49c3-bb32-c9d0ad13ca14 65.00 cancelled Sat Jan 10 2026 08:08:00 GMT+0530 (India Standard Time) null null
+CREATE TABLE "public"."users" (
+id uuid NOT NULL, name text NOT NULL, email text , phone text NOT NULL, orgId character varying NOT NULL, created_by uuid NOT NULL, roleId uuid NOT NULL, created_at timestamp without time zone , password text NOT NULL, lastLoginAt timestamp without time zone , lastLogoutAt timestamp without time zone , token_version integer NOT NULL, updated_at timestamp without time zone ) 
+SELECT * FROM "public"."users" LIMIT 3;
+ id name email phone orgId created_by roleId created_at password lastLoginAt lastLogoutAt token_version updated_at
+ 4fd832b3-9922-41ec-a360-c23d2ef86dda Shihabudheen NK abcd@gmail.com 9526290011 4c92417d-c7e6-4d42-b77c-d2e69c9f6171 515a1d42-e80e-47dc-8743-1de1dda7b150 7bf0d95c-9bcd-446b-8d43-9605d8ee1d40 Mon Jan 12 2026 05:36:33 GMT+0530 (India Standard Time) $2b$10$eM11gYRqnsUzDa3TsfodBuI8mPa6NusXjogxOfU8RVGA5tU/1Lboe Sun Feb 01 2026 18:22:21 GMT+0530 (India Standard Time) null 0 Sun Feb 01 2026 18:22:21 GMT+0530 (India Standard Time)
+ f3ab4725-b48c-493c-a7ba-bfddd2458ae9 Basheer basheerkalliyath2006@gmail.com 7510981081 a54d8947-bf8d-482c-89dc-fac465343da5 f3ab4725-b48c-493c-a7ba-bfddd2458ae9 e7d4c26b-a15e-4376-b960-3ecafb735e22 Mon Dec 22 2025 16:33:58 GMT+0530 (India Standard Time) $2b$10$P7Xk.PZRpdrGlbPLMwGGAOxkVlTXDjx4SZtoemrAgsRm/Py5lXRMy Thu Mar 05 2026 13:51:10 GMT+0530 (India Standard Time) Thu Mar 05 2026 14:32:43 GMT+0530 (India Standard Time) 7 Thu Mar 05 2026 14:32:43 GMT+0530 (India Standard Time)
+ e57ccd2d-17f6-4033-82da-969767b22988 Basheer basheeer.kalliyath@gmail.com 8086381098 a54d8947-bf8d-482c-89dc-fac465343da5 e57ccd2d-17f6-4033-82da-969767b22988 3f7c2d6e-8e4f-4a7b-9f6b-1c2a9e5d4b8f Mon Jan 12 2026 05:34:58 GMT+0530 (India Standard Time) $2b$10$k5UhA10wGHyjPZYqhsQlAeV0FdkVFYQfZNx.BUiobVBdeQsqFi/HG Sat Mar 07 2026 16:36:08 GMT+0530 (India Standard Time) Wed Feb 04 2026 17:41:35 GMT+0530 (India Standard Time) 9 Sat Mar 07 2026 16:36:08 GMT+0530 (India Standard Time)
+
